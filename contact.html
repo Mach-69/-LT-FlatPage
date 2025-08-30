@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Learning and Testing Advocacy</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; line-height: 1.6; font-weight: normal; }
+    header { background: #333; color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; }
+    header .logo { font-size: 1.5em; font-weight: bold; }
+    nav a { color: #fff; margin: 0 10px; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .container { max-width: 900px; margin: auto; padding: 20px; }
+    h1, h2 { text-align: center; font-weight: bold; }
+    .branch { margin: 30px 0; padding: 20px; background: #f4f4f4; border-radius: 8px; }
+    .branch h3 { margin-bottom: 10px; font-weight: bold; }
+    .branch p { margin: 5px 0; }
+    form { display: flex; flex-direction: column; gap: 10px; max-width: 500px; margin: auto; }
+    input, textarea { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-weight: normal; }
+    button { padding: 10px; font-size: 1em; background: #444; color: #fff; border: none; cursor: pointer; font-weight: normal; }
+    button:hover { background: #666; }
+    footer { text-align: center; padding: 20px; background: #333; color: #fff; margin-top: 20px; }
+    footer a { color: #fff; margin: 0 5px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <img src="images/logo.png" alt="LOGO" style="height:50px;">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="aboutUS.html">About Us</a>
+      <a href="MAS.html">Make a Stand</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h1>Contact Us</h1>
+
+    <!-- Branches -->
+    <div class="branch">
+      <h3>Main Branch (Panabo Branch)</h3>
+      <p>Km. 4 Panabo National Highway, Brgy. San Francisco, Panabo City, Davao del Norte, 8105</p>
+      <p>Phone: +63 9857815401</p>
+      <p>Facebook: <a href="https://www.facebook.com/LTPanabo" target="_blank">LT Panabo</a></p>
+    </div>
+
+    <div class="branch">
+      <h3>Lanao Branch</h3>
+      <p>Andres Bonifacio Street, Brgy. Pala-o, Iligan City, Lanao del Norte, 9200</p>
+      <p>Phone: +63 8971995140</p>
+      <p>Facebook: <a href="https://www.facebook.com/LTIligan" target="_blank">LT Iligan</a></p>
+    </div>
+
+    <div class="branch">
+      <h3>Davao Branch</h3>
+      <p>Block 12, Lot 23, Greenwoods Subdivision, Mintal, Tugbok District, Davao City, 8000 Davao del Sur</p>
+      <p>Phone: +63 9424207265</p>
+      <p>Facebook: <a href="https://www.facebook.com/LTDavao" target="_blank">LT Davao</a></p>
+    </div>
+
+    <!-- Contact Form -->
+    <h2>Send us a Message</h2>
+    <form id="contactForm">
+      <input type="text" name="name" id="name" placeholder="Your Name" required>
+      <input type="email" name="email" id="email" placeholder="Your Email" required>
+      <textarea name="message" id="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 Learning and Testing. All rights reserved.</p>
+    <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    <p>
+      <a href="#">Instagram</a> | 
+      <a href="#">Facebook</a> | 
+      <a href="#">Twitter</a>
+    </p>
+  </footer>
+
+  <!-- Script for validation -->
+  <script>
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // prevent actual form submission
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        alert("Please fill all boxes.");
+      } else {
+        alert("Thank you for your message!");
+        form.reset(); // clear the form
+      }
+    });
+  </script>
+
+</body>
+</html>

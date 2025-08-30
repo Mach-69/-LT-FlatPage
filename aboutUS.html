@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Learning and Testing Advocacy</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 0; 
+      padding: 0; 
+      line-height: 1.6; 
+    }
+
+    /* Header */
+    header { 
+      background: #333; 
+      color: #fff; 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      padding: 10px 20px; 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      z-index: 1000; 
+    }
+    header .logo { font-size: 1.5em; font-weight: bold; }
+    nav a {
+      color: #fff;
+      margin-right: 25px; /* consistent spacing to prevent overlapping */
+      text-decoration: none;
+    }
+    nav a:first-child { margin-left: 0; } /* first link aligns normally */
+    nav a:hover { text-decoration: underline; }
+
+    /* Container */
+    .container { max-width: 900px; margin: 100px auto 40px auto; padding: 20px; }
+
+    h1, h2 { text-align: center; font-weight: bold; }
+
+    /* Accordion Styles */
+    .accordion { margin: 20px 0; }
+    .accordion-item { border-bottom: 1px solid #ccc; }
+    .accordion-button {
+      background: #f4f4f4;
+      color: #333;
+      cursor: pointer;
+      padding: 15px;
+      width: 100%;
+      text-align: left;
+      border: none;
+      outline: none;
+      font-size: 1.1em;
+      transition: background 0.3s;
+    }
+    .accordion-button:hover { background: #ddd; }
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background: #fff;
+      display: flex;
+      flex-direction: row;
+      gap: 15px;
+      padding: 0 15px;
+      align-items: flex-start;
+    }
+    .accordion-content img { width: 120px; border-radius: 8px; }
+    .accordion-content p { margin: 10px 0; }
+    .accordion-item.active .accordion-content { max-height: 500px; padding: 10px 15px; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #333; /* Dark gray */
+      color: #fff;
+      width: 100%;
+    }
+    footer a { color: #fff; text-decoration: none; margin: 0 8px; }
+    footer a:hover { text-decoration: underline; }
+    footer img { width: 80px; height: auto; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <img src="images/logo.png" alt="LOGO" style="height:50px;">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="MAS.html">Make a Stand</a>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <div class="container">
+    <h1>About Us</h1>
+    <p>As quality education is our advocacy, our company LT temporarily changed to give public awareness instead of publishing books. With the continuous downfall of literacy rates in the Philippines, we decided that being a publishing company won’t increase intelligence.</p>
+
+    <h2>FAQ's (Frequently Asked Questions)</h2>
+    <div class="accordion">
+
+      <div class="accordion-item">
+        <button class="accordion-button">What is the past history of LT?</button>
+        <div class="accordion-content">
+          <p>LT was founded in 1970 in Panabo City, with a mission to spread education in areas of Mindanao. It launched libraries in Lanao del Norte in 1973, and later expanded to Davao City in 2015 with a publishing bookroom and library in Mintal. With its swift success, it changed to online publishing to transport books to various regions of Mindanao. During the pandemic, LT switched plans and made public awareness campaigns that’s still going today.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-button">Who are you? For the founder.</button>
+        <div class="accordion-content" style="display: none;">
+          <img src="your-image.png" alt="Founder">
+          <p>I am Herald P. Bulaclac, the founder of L.T. I am currently a scholar at the Philippine Science High School, still exploring what I will pursue in college and beyond. My earlier experience as a student journalist in elementary school shaped my skills in communication and advocacy, which now serve as a strong foundation for leading this campaign for quality education.</p>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-button">Are there websites that you can also recommend to your users?</button>
+        <div class="accordion-content">
+          <ul>
+            <li><a href="https://www.savethechildren.org.ph/">Save the Children</a>: Building a better world for and with children.</li>
+            <li><a href="https://educationoutloud.org/grantees/youth-advocacy-drive-educational-advocacy-philippines/">Education Out Loud</a>: Fund for advocacy & social accountability.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 Learning and Testing. All rights reserved.</p>
+    <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    <p><img src="images/logo.png" alt="Website Logo"></p>
+  </footer>
+
+  <!-- Accordion Script -->
+  <script>
+    const accordionButtons = document.querySelectorAll('.accordion-button');
+    accordionButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.parentElement;
+        item.classList.toggle('active');
+        const content = button.nextElementSibling;
+        if(content.style.display === "flex") {
+          content.style.display = "none";
+        } else {
+          content.style.display = "flex";
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
